@@ -22,8 +22,7 @@ const Header = () => {
                 <div className="navbar-center hidden lg:flex">
                     <ul className="menu menu-horizontal px-1 text-white items-center">
                         <li><Link to='/'>Home</Link></li>
-                        
-                        <li><Link to='/register'>Register</Link></li>
+                        <li><Link to='/orders'>Orders</Link></li>
                         <p>{user?.email}</p>
                     </ul>
                 </div>

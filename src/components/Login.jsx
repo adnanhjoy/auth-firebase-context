@@ -1,9 +1,11 @@
 import React, { useContext } from 'react';
 import { AuthContext } from '../context/UserContext';
+import { Link, useNavigate } from 'react-router-dom';
 
 
 const Login = () => {
     const { signIn } = useContext(AuthContext)
+    const navigate = useNavigate()
 
     const userLogin = event => {
         event.preventDefault()
@@ -15,6 +17,7 @@ const Login = () => {
             .then(result => {
                 console.log(result.user)
                 form.reset()
+                navigate('/')
             })
             .catch(error => {
                 console.error(error)
@@ -44,6 +47,9 @@ const Login = () => {
                                 <input type="password" placeholder="password" name='password' required className="input input-bordered" />
                                 <label className="label">
                                     <a href="#" className="label-text-alt link link-hover">Forgot password?</a>
+                                </label>
+                                <label className='label'>
+                                    <p>You don't have an account ? <Link className=' hover:underline hover:text-blue-500' to='/register'>Register</Link></p>
                                 </label>
                             </div>
                             <div className="form-control mt-6">
