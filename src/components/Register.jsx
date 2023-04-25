@@ -4,7 +4,7 @@ import { AuthContext } from '../context/UserContext';
 
 
 const Register = () => {
-    const { createUser } = useContext(AuthContext)
+    const { createUser, signInWithGoogle } = useContext(AuthContext)
 
     const userSignup = event => {
         event.preventDefault()
@@ -14,13 +14,23 @@ const Register = () => {
         const password = form.password.value;
 
         createUser(email, password)
-        .then(result => {
-            result.user;
-            form.reset()
-        })
-        .catch(error => {
-            console.error(error)
-        })
+            .then(result => {
+                result.user;
+                form.reset()
+            })
+            .catch(error => {
+                console.error(error)
+            })
+    }
+
+    const googleSignIn = () => {
+        signInWithGoogle()
+            .then(result => {
+                result.user
+            })
+            .catch(error => {
+                console.error(error)
+            })
     }
 
     return (
@@ -58,6 +68,9 @@ const Register = () => {
                                 <button className="btn btn-primary">Signup</button>
                             </div>
                         </form>
+                        <div className='p-8 pt-0'>
+                            <button onClick={googleSignIn} className='btn btn-error w-full'>Google</button>
+                        </div>
                     </div>
                 </div>
             </div>
